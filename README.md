@@ -1,5 +1,7 @@
 # TsTransposer
 
+[![Tests](https://github.com/bfrangi/tstransposer/actions/workflows/ci.yml/badge.svg)](https://github.com/bfrangi/tstransposer/actions/workflows/ci.yml) [![npm version](https://img.shields.io/npm/v/tstransposer?color=brightgreen&label=npm)](https://www.npmjs.com/package/tstransposer)
+
 Zero-dependency TypeScript package for transposing chords and full songs between keys and converting between **`DO-RE-MI`** and **`A-B-C`** notations.
 
 Inspired by [`pytransposer`](https://github.com/bfrangi/pytransposer), implemented as an independent TypeScript package.
@@ -7,10 +9,6 @@ Inspired by [`pytransposer`](https://github.com/bfrangi/pytransposer), implement
 ## Installation
 
 ```bash
-# Directly from GitHub release tag
-npm install github:bfrangi/tstransposer#v1.0.0
-
-# Or from npm (once published)
 npm install tstransposer
 ```
 

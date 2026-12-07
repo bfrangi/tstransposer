@@ -1,6 +1,6 @@
 {
   "name": "tstransposer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency TypeScript chord and song transposer with DO-RE-MI / A-B-C translation, diatonic key enharmonics, and mid-song key modulations.",
   "license": "GPL-3.0-or-later",
   "author": "Bernat Frangi",
