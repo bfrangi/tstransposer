@@ -1,4 +1,4 @@
-# tstransposer
+# TsTransposer
 
 Zero-dependency TypeScript package for transposing chords and full songs between keys and converting between **`DO-RE-MI`** and **`A-B-C`** notations.
 
