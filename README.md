@@ -2,7 +2,7 @@
 
 Zero-dependency TypeScript package for transposing chords and full songs between keys and converting between **`DO-RE-MI`** and **`A-B-C`** notations.
 
-Shares its canonical music-theory specification (`spec/scales.json` & `spec/test-vectors.json`) with [`pytransposer`](https://github.com/bfrangi/pytransposer).
+Inspired by [`pytransposer`](https://github.com/bfrangi/pytransposer), implemented as an independent TypeScript package.
 
 ## Installation
 

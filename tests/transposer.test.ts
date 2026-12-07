@@ -10,7 +10,7 @@ import {
   transposeSong,
 } from "../src/index.js";
 
-describe("tstransposer shared spec test vectors", () => {
+describe("tstransposer specification test vectors", () => {
   const defaultTransposer = new Transposer();
 
   it("passes all chord style & notation conversion vectors", () => {

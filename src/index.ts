@@ -5,8 +5,8 @@
  * DO-RE-MI (Spanish/Romance) and A-B-C (Anglo-Saxon) notations, diatonic target-key
  * enharmonic spelling, and mid-song `\key{...}` modulations.
  *
- * Shares its canonical music-theory specification (`spec/scales.json` & `spec/test-vectors.json`)
- * with `pytransposer` (https://github.com/bfrangi/pytransposer).
+ * Inspired by `pytransposer` (https://github.com/bfrangi/pytransposer),
+ * implemented as an independent TypeScript package.
  */
 
 import scalesSpec from "./scales.json" with { type: "json" };
