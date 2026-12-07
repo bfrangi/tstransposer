@@ -1,0 +1,103 @@
+{
+  "chordConversions": [
+    { "fn": "chordDoremiToAbc", "input": "MIb", "expected": "Eb" },
+    { "fn": "chordDoremiToAbc", "input": "FA##", "expected": "F##" },
+    { "fn": "chordAbcToDoremi", "input": "Eb", "expected": "MIb" },
+    { "fn": "chordAbcToDoremi", "input": "F##", "expected": "FA##" },
+    { "fn": "chordStyle", "input": "Eb", "expected": "abc" },
+    { "fn": "chordStyle", "input": "FA", "expected": "doremi" }
+  ],
+  "expressChordInKey": [
+    { "chord": "DO#", "key": "D#", "style": "abc", "expected": "C#" },
+    { "chord": "DO#", "key": "F", "style": "doremi", "expected": "REb" },
+    { "chord": "SI", "key": "SOL#", "style": "doremi", "expected": "SI" },
+    { "chord": "C", "key": "C#", "style": "abc", "expected": "B#" }
+  ],
+  "transposeChord": [
+    { "chord": "Fb", "halfTones": 1, "toKey": "Db", "style": "abc", "expected": "F" },
+    { "chord": "F##", "halfTones": 1, "toKey": "C", "style": "abc", "expected": "Ab" },
+    { "chord": "F", "halfTones": 2, "toKey": "D", "style": "doremi", "expected": "SOL" },
+    { "chord": "Fb", "halfTones": 1, "toKey": null, "style": "abc", "expected": "F" },
+    { "chord": "F##", "halfTones": 1, "toKey": null, "style": "abc", "expected": "G#" },
+    { "chord": "F", "halfTones": 2, "toKey": null, "style": "doremi", "expected": "SOL" },
+    { "chord": "DO", "halfTones": -2, "toKey": null, "style": "doremi", "expected": "SIb" }
+  ],
+  "songKey": [
+    { "song": "Exa\\[Fb]mple so\\[Bb4]ng", "halfTones": 0, "style": "abc", "expected": "E" },
+    { "song": "Exa\\[F##]mple so\\[Bb4]ng", "halfTones": 0, "style": "abc", "expected": "G" },
+    { "song": "Exa\\[F]mple so\\[Bb4]ng", "halfTones": 2, "style": "abc", "expected": "G" },
+    { "song": "Exa\\[F]mple so\\[Bb4]ng", "halfTones": 2, "style": "doremi", "expected": "SOL" },
+    { "song": "Example song without chords", "halfTones": 2, "style": "doremi", "expected": null }
+  ],
+  "transposeChordGroup": [
+    { "line": "DO#/RE A#", "halfTones": 3, "toKey": "D#", "style": "abc", "expected": "E/E# C#" },
+    { "line": "DO#4/RE", "halfTones": 3, "toKey": "F", "style": "doremi", "expected": "MI4/FA" },
+    { "line": "DO#/RE A#", "halfTones": 3, "toKey": null, "style": "abc", "expected": "E/F C#" },
+    { "line": "DO#4/RE", "halfTones": 3, "toKey": null, "style": "doremi", "expected": "MI4/FA" }
+  ],
+  "transposeSong": [
+    {
+      "name": "basic slash and tension chord with target key",
+      "song": "Exa\\[DO#/RE]mple so\\[Bb4]ng",
+      "halfTones": 3,
+      "options": { "toKey": "F", "chordStyleOut": "abc" },
+      "expected": "Exa\\[E/F]mple so\\[Db4]ng"
+    },
+    {
+      "name": "doremi output notation",
+      "song": "Exa\\[DO#/RE]mple so\\[Bb4]ng",
+      "halfTones": 3,
+      "options": { "toKey": "F", "chordStyleOut": "doremi" },
+      "expected": "Exa\\[MI/FA]mple so\\[REb4]ng"
+    },
+    {
+      "name": "custom chord delimiters",
+      "song": "Exa<<DO#/RE>>mple so<<Bb4>>ng",
+      "halfTones": 3,
+      "options": { "toKey": "F", "preChord": "<<", "postChord": ">>", "chordStyleOut": "doremi" },
+      "expected": "Exa<<MI/FA>>mple so<<REb4>>ng"
+    },
+    {
+      "name": "auto key detection from first chord",
+      "song": "Exa\\[RE]mple so\\[Bb4]ng",
+      "halfTones": 3,
+      "options": { "toKey": "auto", "chordStyleOut": "abc" },
+      "expected": "Exa\\[F]mple so\\[Db4]ng"
+    },
+    {
+      "name": "reference form when toKey is omitted",
+      "song": "Exa\\[DO#/RE]mple so\\[Bb4]ng",
+      "halfTones": 3,
+      "options": {},
+      "expected": "Exa\\[E/F]mple so\\[C#4]ng"
+    },
+    {
+      "name": "mid-song explicit key modulation",
+      "song": "Thi\\[F#]s is \\key{Eb}an e\\[A]xample \\[F#]song",
+      "halfTones": 0,
+      "options": {},
+      "expected": "Thi\\[F#]s is an e\\[A]xample \\[Gb]song"
+    },
+    {
+      "name": "mid-song relative semitone key modulation",
+      "song": "Thi\\[F#]s is \\key{-3}an e\\[A]xample \\[F#]song",
+      "halfTones": 0,
+      "options": {},
+      "expected": "Thi\\[F#]s is an e\\[A]xample \\[Gb]song"
+    },
+    {
+      "name": "preserve key change markers when cleanKeyChangeSignals is false",
+      "song": "Thi\\[F#]s is \\key{Eb}an e\\[A]xample \\[F#]song",
+      "halfTones": 7,
+      "options": { "cleanKeyChangeSignals": false },
+      "expected": "Thi\\[C#]s is \\key{Bb}an e\\[E]xample \\[Db]song"
+    },
+    {
+      "name": "custom sharp=s and flat=b config matching Cancionero DB",
+      "song": "Exa\\[DOs/RE]mple so\\[Bb4]ng",
+      "halfTones": 3,
+      "options": { "toKey": "FA", "sharp": "s", "flat": "b", "chordStyleOut": "doremi" },
+      "expected": "Exa\\[MI/FA]mple so\\[REb4]ng"
+    }
+  ]
+}

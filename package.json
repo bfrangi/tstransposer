@@ -1,0 +1,56 @@
+{
+  "name": "tstransposer",
+  "version": "1.0.0",
+  "description": "Zero-dependency TypeScript chord and song transposer with DO-RE-MI / A-B-C translation, diatonic key enharmonics, and mid-song key modulations.",
+  "license": "GPL-3.0-or-later",
+  "author": "Bernat Frangi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bfrangi/tstransposer.git"
+  },
+  "homepage": "https://github.com/bfrangi/tstransposer#readme",
+  "bugs": {
+    "url": "https://github.com/bfrangi/tstransposer/issues"
+  },
+  "keywords": [
+    "chords",
+    "transpose",
+    "transposer",
+    "music-theory",
+    "songbook",
+    "doremi",
+    "solfege",
+    "typescript"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./spec/scales.json": "./spec/scales.json"
+  },
+  "files": [
+    "dist",
+    "spec/scales.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node -e \"fs.copyFileSync('src/scales.json', 'dist/scales.json')\"",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}
